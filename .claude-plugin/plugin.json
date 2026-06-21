@@ -1,0 +1,18 @@
+{
+  "name": "claude-team-agent",
+  "displayName": "Claude Team Agent",
+  "version": "0.1.0",
+  "description": "ทีม agent สำหรับงาน dev 11 ตำแหน่ง (PM, Architect, Backend, Frontend, Researcher, Reviewer ฯลฯ) ที่ทำงานประสานกันโดยมี PM วางแผนและ user เป็นคน approve",
+  "author": {
+    "name": "tonkaow",
+    "email": "tonkaow@hpktechnology.com"
+  },
+  "keywords": [
+    "agents",
+    "team",
+    "orchestration",
+    "pm",
+    "code-review",
+    "multi-agent"
+  ]
+}

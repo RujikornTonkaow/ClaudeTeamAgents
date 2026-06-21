@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การทำงาน — ClaudeTeamAgent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/anthropic.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">C</span>ClaudeTeamAgent</a>
+  <div class="nlinks">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="workflow.html" class="active">การทำงาน</a>
+    <a href="roster.html">ทีม 11 คน</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">03 · Workflow</span>
+    <h1>เส้นทางการส่งต่องาน</h1>
+    <p class="lead">แผนผังนี้แสดงว่า <b>ใครส่งงานต่อให้ใคร</b> ตั้งแต่คุณสั่ง PM จนทีมส่งมอบ — <b class="clay">จุดสีส้ม 🚦 คือที่ที่คุณควบคุม</b> ทีมจะไม่เขียนโค้ดจนกว่าคุณอนุมัติแผน และไม่ถือว่าเสร็จจนกว่าคุณตรวจรับ</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <div class="flowmap" role="img" aria-label="แผนผังการส่งต่องานระหว่าง agent">
+
+      <!-- PHASE 0 · เริ่มงาน -->
+      <div class="fm-phase fm-phase-ivory">
+        <div class="fm-phase-label">PHASE 0 · เริ่มงาน</div>
+        <div class="fm-center">
+          <div class="fm-node fm-node-start">
+            <span class="fm-node-title">คุณ · /team</span>
+            <span class="fm-node-desc">สั่งงานเริ่มต้น</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector: มอบโจทย์ -->
+      <div class="fm-conn">
+        <div class="fm-conn-line"></div>
+        <div class="fm-conn-arrow">▼</div>
+        <div class="fm-conn-label">มอบโจทย์</div>
+      </div>
+
+      <!-- PHASE 1 · วางแผน -->
+      <div class="fm-phase fm-phase-sage">
+        <div class="fm-phase-label">PHASE 1 · วางแผน</div>
+        <div class="fm-consult-row">
+          <div class="fm-node fm-node-agent fm-accent-sage">
+            <span class="fm-node-title">Architect</span>
+            <span class="fm-node-desc">ออกแบบระบบ เลือกเทคโนโลยี</span>
+          </div>
+          <div class="fm-consult-arrows">
+            <span class="fm-consult-line">ปรึกษา ⇄</span>
+          </div>
+          <div class="fm-node fm-node-pm">
+            <span class="fm-node-title">Project Manager</span>
+            <span class="fm-node-desc">แตกงาน วางแผน มอบหมายทีม</span>
+          </div>
+          <div class="fm-consult-arrows">
+            <span class="fm-consult-line">⇄ ปรึกษา</span>
+          </div>
+          <div class="fm-node fm-node-agent fm-accent-sage">
+            <span class="fm-node-title">Codebase Researcher</span>
+            <span class="fm-node-desc">สำรวจโค้ดเดิม หาว่าอะไรอยู่ตรงไหน</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector: เสนอแผน -->
+      <div class="fm-conn">
+        <div class="fm-conn-line"></div>
+        <div class="fm-conn-arrow">▼</div>
+        <div class="fm-conn-label">เสนอแผน</div>
+      </div>
+
+      <!-- GATE 1 -->
+      <div class="fm-gate">
+        <div class="fm-gate-eyebrow">GATE 1 · คุณอนุมัติแผน</div>
+        <div class="fm-gate-title">🚦 คุณอนุมัติแผน · USER APPROVE</div>
+      </div>
+
+      <!-- connector: delegate ขนานกัน -->
+      <div class="fm-conn">
+        <div class="fm-conn-line fm-conn-line-split"></div>
+        <div class="fm-conn-arrow">▼</div>
+        <div class="fm-conn-label fm-conn-parallel">delegate · ขนานกัน ∥</div>
+      </div>
+
+      <!-- PHASE 2 · ลงมือทำ -->
+      <div class="fm-phase fm-phase-ivory">
+        <div class="fm-phase-label">PHASE 2 · ลงมือทำ</div>
+
+        <!-- 4 specialists -->
+        <div class="fm-parallel-row">
+          <div class="fm-node fm-node-agent">
+            <span class="fm-node-title">Backend</span>
+            <span class="fm-node-desc">เขียนฝั่งเซิร์ฟเวอร์ API ฐานข้อมูล</span>
+          </div>
+          <div class="fm-node fm-node-agent">
+            <span class="fm-node-title">Frontend</span>
+            <span class="fm-node-desc">สร้างหน้าจอ UI และคอมโพเนนต์</span>
+          </div>
+          <div class="fm-node fm-node-agent">
+            <span class="fm-node-title">Implementer</span>
+            <span class="fm-node-desc">งานเชื่อมต่อ สคริปต์ งานทั่วไป</span>
+          </div>
+          <div class="fm-node fm-node-agent fm-accent-sage">
+            <span class="fm-node-title">Refactorer</span>
+            <span class="fm-node-desc">จัดระเบียบโค้ดให้สะอาดขึ้น</span>
+          </div>
+        </div>
+
+        <!-- Web Researcher support card -->
+        <div class="fm-support-row">
+          <div class="fm-node fm-node-support">
+            <span class="fm-support-tag">ตัวช่วย · เรียกขอข้อมูลได้</span>
+            <span class="fm-node-title">Web Researcher</span>
+            <span class="fm-node-desc">ค้นเอกสารและไลบรารีจากภายนอก</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector: ส่งงานเข้า QA -->
+      <div class="fm-conn">
+        <div class="fm-conn-line"></div>
+        <div class="fm-conn-arrow">▼</div>
+        <div class="fm-conn-label">ส่งงานเข้า QA</div>
+      </div>
+
+      <!-- PHASE 3 · ตรวจคุณภาพ -->
+      <div class="fm-phase fm-phase-sage">
+        <div class="fm-phase-label">PHASE 3 · ตรวจคุณภาพ</div>
+
+        <!-- Code Reviewer + Tester -->
+        <div class="fm-qa-row">
+          <div class="fm-node fm-node-agent">
+            <span class="fm-node-title">Code Reviewer</span>
+            <span class="fm-node-desc">ตรวจหาบั๊ก ช่องโหว่ ความถูกต้อง</span>
+          </div>
+          <div class="fm-node fm-node-agent">
+            <span class="fm-node-title">Tester / QA</span>
+            <span class="fm-node-desc">เขียนและรันเทสต์ หาเคสพลาด</span>
+          </div>
+        </div>
+
+        <!-- connector: เจอบั๊ก -->
+        <div class="fm-conn fm-conn-inner">
+          <div class="fm-conn-line"></div>
+          <div class="fm-conn-arrow">▼</div>
+          <div class="fm-conn-label fm-conn-label-clay">เจอบั๊ก → ส่งต่อ</div>
+        </div>
+
+        <!-- Debugger -->
+        <div class="fm-center">
+          <div class="fm-node fm-node-agent fm-node-debugger">
+            <span class="fm-node-title">Debugger</span>
+            <span class="fm-node-desc">หาต้นเหตุแล้วแก้บั๊ก</span>
+            <span class="fm-loop-badge">↺ เจอบั๊ก → วนกลับไปแก้ (PHASE 2)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector: ผ่านแล้ว -->
+      <div class="fm-conn">
+        <div class="fm-conn-line"></div>
+        <div class="fm-conn-arrow">▼</div>
+        <div class="fm-conn-label">ผ่านแล้ว</div>
+      </div>
+
+      <!-- GATE 2 -->
+      <div class="fm-gate">
+        <div class="fm-gate-eyebrow">GATE 2 · คุณตรวจรับงาน</div>
+        <div class="fm-gate-title">🚦 คุณตรวจรับงาน · USER VERIFY</div>
+      </div>
+
+      <!-- connector: ส่งมอบ -->
+      <div class="fm-conn">
+        <div class="fm-conn-line"></div>
+        <div class="fm-conn-arrow">▼</div>
+        <div class="fm-conn-label">ส่งมอบ</div>
+      </div>
+
+      <!-- PHASE 4 · เสร็จ -->
+      <div class="fm-phase fm-phase-sage">
+        <div class="fm-phase-label">PHASE 4 · เสร็จ</div>
+        <div class="fm-center">
+          <div class="fm-node fm-node-done">
+            <span class="fm-node-title">✅ ส่งมอบงาน</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="legend">
+      <div class="lhead">เส้นเชื่อม</div>
+      <div class="li"><span class="sw solid"></span> เส้นสั่งงาน / ส่งต่องาน</div>
+      <div class="li"><span class="sw dash"></span> เส้นปรึกษาสองทิศ ⇄ / ขอข้อมูล</div>
+      <div class="li"><span class="sw loop"></span> loop วนกลับไปแก้บั๊ก</div>
+
+      <div class="lhead">ชนิดกล่อง</div>
+      <div class="li"><span class="sw box bx-start"></span> User (ผู้สั่งงาน)</div>
+      <div class="li"><span class="sw box bx-pm"></span> Project Manager (PM)</div>
+      <div class="li"><span class="sw box bx-do"></span> ผู้ลงมือ (specialist)</div>
+      <div class="li"><span class="sw box bx-sage"></span> ที่ปรึกษา / ค้นข้อมูล</div>
+      <div class="li"><span class="sw box bx-gate"></span> 🚦 Gate · จุดที่คุณควบคุม</div>
+      <div class="li"><span class="sw box bx-done"></span> ✅ ส่งมอบงาน (เสร็จ)</div>
+
+      <div class="lhead">จุดสีระดับโมเดล (ความหนักงาน)</div>
+      <div class="li"><span class="dot opus"></span> OPUS — งานคิดหนัก</div>
+      <div class="li"><span class="dot sonnet"></span> SONNET — งานลงมือทั่วไป</div>
+      <div class="li"><span class="dot haiku"></span> HAIKU — งานเบา / ค้นข้อมูล</div>
+    </div>
+
+    <div class="flow-detail-head">— อ่านรายละเอียดทีละขั้น —</div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">STEP 01</div>
+        <h4>คุณสั่งงาน</h4>
+        <p>พิมพ์ <span class="mono clay">/team สร้างหน้า login พร้อม API และเทสต์</span> — ระบบรับโจทย์และเริ่มกระบวนการ</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 02</div>
+        <h4>PM วางแผน</h4>
+        <p>PM แตกงานเป็น task ย่อย ระบุผู้รับผิดชอบและ acceptance criteria โดยปรึกษา Architect / Codebase Researcher ก่อนถ้าจำเป็น</p>
+        <div class="chips"><span class="chip">pm</span><span class="chip">architect</span><span class="chip">codebase-researcher</span></div>
+      </div>
+      <div class="step gate">
+        <div class="num">GATE 01 · คุณเป็นคนตัดสิน</div>
+        <h4>🚦 อนุมัติแผน</h4>
+        <p>ระบบหยุดรอ แสดงแผนให้คุณดู คุณเลือก <b>อนุมัติ / ขอแก้ / ยกเลิก</b> — จะไม่มีการเขียนโค้ดใดๆ ก่อนคุณอนุมัติ</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 03</div>
+        <h4>ทีมลงมือทำ — ขนานกัน</h4>
+        <p>หลังอนุมัติ งานที่ไม่ขึ้นต่อกันถูกกระจายให้ specialist ทำพร้อมกัน เพื่อความเร็ว และเรียกนักค้นข้อมูลเสริมได้เอง</p>
+        <div class="chips"><span class="chip-label">ขนาน ∥</span><span class="chip">backend</span><span class="chip">frontend</span><span class="chip">implementer</span><span class="chip">refactorer</span><span class="chip">web-researcher</span></div>
+      </div>
+      <div class="step">
+        <div class="num">STEP 04</div>
+        <h4>ตรวจคุณภาพ</h4>
+        <p>Reviewer ไล่หาบั๊ก/ช่องโหว่ Tester เขียนและรันเทสต์ ถ้าเจอปัญหา Debugger เข้าแก้แล้ววนตรวจซ้ำจนผ่าน</p>
+        <div class="chips"><span class="chip">code-reviewer</span><span class="chip">tester</span><span class="chip">debugger</span></div>
+      </div>
+      <div class="step gate">
+        <div class="num">GATE 02 · คุณเป็นคนตัดสิน</div>
+        <h4>🚦 ตรวจรับงาน</h4>
+        <p>ระบบสรุปสิ่งที่ทำ ไฟล์ที่เปลี่ยน ผลรีวิว/เทสต์ และวิธีลองใช้ ให้คุณตรวจว่าตรงความต้องการไหม ถ้ายัง — วนกลับไปแก้ตามที่คุณสั่ง</p>
+      </div>
+      <div class="step done-step">
+        <div class="num">DONE</div>
+        <h4>✅ ส่งมอบ</h4>
+        <p>งานเสร็จตาม acceptance criteria และผ่านการตรวจรับของคุณแล้ว</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span class="muted">ClaudeTeamAgent · 11 roles · PM-led · human-approved</span>
+  <div class="footnav">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="roster.html">ทีม</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

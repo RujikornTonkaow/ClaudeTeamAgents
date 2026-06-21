@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ติดตั้ง — ClaudeTeamAgent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/anthropic.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">C</span>ClaudeTeamAgent</a>
+  <div class="nlinks">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html" class="active">ติดตั้ง</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="roster.html">ทีม 11 คน</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">01 · Install</span>
+    <h1>ติดตั้งครั้งเดียว ใช้ได้ทุกโปรเจกต์</h1>
+    <p class="lead">ติดตั้งผ่าน marketplace แล้ว plugin จะลงแบบทั้งเครื่อง (user-level) — เปิด Claude Code ที่โปรเจกต์ไหนก็มีทีม 11 คนและ <code>/team</code> ให้ใช้ทันที ไม่ต้องตั้งค่าซ้ำ</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <div class="method">
+      <h3>ติดตั้งผ่าน Marketplace<span class="pill rec">วิธีเดียว ใช้ได้ทุกโปรเจกต์</span></h3>
+      <p class="tagline">ลงครั้งเดียวแบบทั้งเครื่อง — อัปเดต/ถอนง่าย มี namespace ชัดเจน แชร์ให้ทีมได้ผ่าน git</p>
+      <div class="code">
+        <div class="bar"><span class="name">terminal + claude code</span><button class="copybtn">copy</button></div>
+<pre><span class="c"># 1) เพิ่ม marketplace (รันใน terminal)</span>
+claude plugin marketplace add <span class="a">&lt;git-url-ของ-repo-นี้&gt;</span>
+
+<span class="c"># 2) ติดตั้ง (พิมพ์ใน Claude Code)</span>
+/plugin install <span class="k">claude-team-agent@claude-team-agent-marketplace</span>
+
+<span class="c"># 3) ตรวจว่าติดตั้งสำเร็จ</span>
+/plugin   <span class="c"># ควรเห็น claude-team-agent enabled</span>
+/agents   <span class="c"># ควรเห็น agent ครบ 11 ตัว</span></pre>
+      </div>
+      <p class="tagline" style="margin-top:16px">ติดตั้งครั้งเดียวจบ — หลังจากนี้เปิด Claude Code ที่โปรเจกต์ใดก็ใช้ <code>/team</code> และทีมทั้ง 11 คนได้เลย ไม่ต้องสั่งซ้ำทุกครั้ง</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>ลองใช้ครั้งแรก</h2>
+    <p class="sub">หลังติดตั้งแล้ว สั่งงานทั้งทีมด้วยคำสั่งเดียว — PM จะวางแผนแล้วหยุดรอให้คุณอนุมัติก่อนลงมือ</p>
+    <div class="code">
+      <div class="bar"><span class="name">claude code</span><button class="copybtn">copy</button></div>
+<pre>/team <span class="a">สร้างหน้า login พร้อม API และเทสต์</span></pre>
+    </div>
+    <p class="sub" style="margin-top:18px">อยากรู้ว่าทีมส่งงานต่อกันอย่างไรหลังคุณอนุมัติ ดูได้ที่หน้า <a class="clay" href="workflow.html">การทำงาน</a></p>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span class="muted">ClaudeTeamAgent · 11 roles · PM-led · human-approved</span>
+  <div class="footnav">
+    <a href="index.html">หน้าแรก</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="roster.html">ทีม</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

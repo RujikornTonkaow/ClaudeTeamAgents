@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คำสั่ง — ClaudeTeamAgent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/anthropic.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">C</span>ClaudeTeamAgent</a>
+  <div class="nlinks">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="commands.html" class="active">คำสั่ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="roster.html">ทีม 11 คน</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">02 · Commands</span>
+    <h1>คำสั่งทั้งหมด</h1>
+    <p class="lead">แบ่งเป็น 3 หมวด — <b class="clay">skill ตาม phase</b> ที่ทำงานตาม flow, <b class="clay">เรียก agent รายตัว</b>ด้วยชื่อ, และคำสั่ง<b class="clay">ตรวจสอบ &amp; จัดการ</b> plugin</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <div class="group-head"><span class="gn">A</span><h3>Skill ตาม phase (ทำงานตาม flow)</h3><span class="gl"></span><span class="gc">4 คำสั่ง</span></div>
+    <p class="sub">แต่ละคำสั่งคือหนึ่งช่วงใน <a class="clay" href="workflow.html">แผนผังการทำงาน</a> — <code>/team</code> ไหลครบทุก phase ส่วน <code>/pm</code> <code>/dev</code> <code>/test</code> สั่งทีละช่วงได้</p>
+    <table class="tbl">
+      <thead><tr><th>คำสั่ง</th><th>phase</th><th>ทำอะไร</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cmd">/team &lt;โจทย์&gt;</td>
+          <td class="phase">ทั้งหมด</td>
+          <td class="desc">flow เต็มทีม: PM วางแผน → คุณอนุมัติ → ทีมลงมือทำขนานกัน → ตรวจคุณภาพ → คุณตรวจรับ ใช้เมื่ออยากให้จัดการตั้งแต่ต้นจนจบ</td>
+        </tr>
+        <tr>
+          <td class="cmd">/pm &lt;โจทย์&gt;</td>
+          <td class="phase">1 · วางแผน</td>
+          <td class="desc">นรสิงห์ (PM) + จอนห์สัน (Architect) + โจ๊ก (Codebase Researcher) คุยกันออกมาเป็นแผน แล้วหยุดให้คุณอนุมัติ + ถามว่าจะเริ่ม Phase 2 เลยไหม ไม่เขียนโค้ด</td>
+        </tr>
+        <tr>
+          <td class="cmd">/dev &lt;งาน&gt;</td>
+          <td class="phase">2 · เขียนโค้ด</td>
+          <td class="desc">ข้ามการวางแผน ให้ specialist ลงมือทำจาก prompt หรือแผนที่อนุมัติไว้ ถ้าสเปกไม่ชัด agent เด้งถามผ่าน PM ก่อน เสร็จแล้วหยุด</td>
+        </tr>
+        <tr>
+          <td class="cmd">/test &lt;ขอบเขต&gt;</td>
+          <td class="phase">3 · ตรวจคุณภาพ</td>
+          <td class="desc">ลุงชัย (Reviewer) + ลอร่า (Tester) ตรวจขนานกัน เจอบั๊กส่ง ลุงสมาน (Debugger) แก้แล้ววนซ้ำ ไม่ชัดถามผ่าน PM ก่อน (เว้นว่าง = ตรวจงานล่าสุด)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="group-head"><span class="gn">B</span><h3>เรียก agent รายตัว</h3><span class="gl"></span><span class="gc">11 คน</span></div>
+    <p class="sub">อยากได้แค่บางคนไม่ต้องทั้งทีม — <b>เรียกด้วยชื่อ</b>ได้เลย ดูชื่อทุกคนที่หน้า <a class="clay" href="roster.html">ทีม 11 คน</a> และวิธีเรียกที่หน้า <a class="clay" href="solo.html">เรียกเดี่ยว</a></p>
+    <table class="tbl">
+      <thead><tr><th>วิธีเรียก</th><th>ทำอะไร</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cmd">&lt;ชื่อ&gt; ช่วย…</td>
+          <td class="desc">เรียกด้วยชื่อนำหน้าประโยค เช่น <span class="mono clay">นรสิงห์ ช่วยวางแผน…</span> หรือ <span class="mono clay">ลุงชัย ช่วยรีวิว diff</span> — Claude จะ delegate ให้คนที่ชื่อตรงเอง</td>
+        </tr>
+        <tr>
+          <td class="cmd">@agent-claude-team-agent:&lt;role&gt;</td>
+          <td class="desc">ระบุ role ตรงๆ เมื่ออยากชี้ชัด เช่น <span class="mono">@agent-claude-team-agent:backend</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="group-head"><span class="gn">C</span><h3>ตรวจสอบ &amp; จัดการ</h3><span class="gl"></span><span class="gc">2 คำสั่ง</span></div>
+    <p class="sub">คำสั่งของ Claude Code เองสำหรับเช็คสถานะและจัดการ plugin</p>
+    <table class="tbl">
+      <thead><tr><th>คำสั่ง</th><th>ทำอะไร</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cmd">/plugin</td>
+          <td class="desc">เปิดเมนูจัดการ plugin — ดูสถานะ ติดตั้ง/ถอน ClaudeTeamAgent</td>
+        </tr>
+        <tr>
+          <td class="cmd">/agents</td>
+          <td class="desc">ดูรายชื่อ agent ที่ใช้ได้ในโปรเจกต์ปัจจุบัน (ควรเห็นทั้ง 11 role หลังติดตั้ง)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>ตัวอย่างการใช้ <code>/team</code></h2>
+    <div class="code">
+      <div class="bar"><span class="name">claude code</span><button class="copybtn">copy</button></div>
+<pre><span class="c"># งานฟีเจอร์ครบวงจร</span>
+/team <span class="a">สร้างระบบ comment ใต้บทความ พร้อม API และเทสต์</span>
+
+<span class="c"># งานแก้บั๊ก</span>
+/team <span class="a">หน้า checkout กดปุ่มแล้ว error ช่วยหาสาเหตุและแก้</span>
+
+<span class="c"># งาน refactor</span>
+/team <span class="a">รื้อโมดูล auth ให้สะอาดขึ้นโดยพฤติกรรมเหมือนเดิม</span></pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>สั่งทีละ phase</h2>
+    <p class="sub"><code>/team</code> คือ <code>/pm</code> → <code>/dev</code> → <code>/test</code> ที่ไหลต่อกันอัตโนมัติ ถ้าอยากคุมเป็นช่วงๆ เรียกแยกได้:</p>
+    <div class="code">
+      <div class="bar"><span class="name">claude code</span><button class="copybtn">copy</button></div>
+<pre><span class="c"># 1) วางแผนก่อน — ได้แผนแล้วอนุมัติ</span>
+/pm <span class="a">ออกแบบระบบ notification realtime</span>
+
+<span class="c"># 2) ให้ทีมเขียนโค้ดตามแผนที่เพิ่งอนุมัติ</span>
+/dev
+
+<span class="c"># 3) ตรวจบั๊ก + เทสต์งานที่เพิ่งทำ</span>
+/test</pre>
+    </div>
+    <p class="sub" style="margin-top:18px"><strong>ถามกลับผ่าน PM อัตโนมัติ:</strong> ระหว่าง <code>/dev</code> หรือ <code>/test</code> ถ้า agent เจอว่าสเปกไม่ชัดหรือขาดข้อมูล มันจะไม่เดา — ส่งคำถามกลับให้ PM เรียบเรียงแล้วหยุดถามคุณก่อน พอคุณตอบ PM ก็สรุปเป็นสเปกชัดๆ ส่งกลับให้ทีมทำต่อ (เพราะ subagent คุยกับคุณตรงๆ ไม่ได้ การถามทุกครั้งจึงผ่าน PM ที่ main thread)</p>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span class="muted">ClaudeTeamAgent · 11 roles · PM-led · human-approved</span>
+  <div class="footnav">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="roster.html">ทีม</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

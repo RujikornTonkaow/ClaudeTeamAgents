@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills ของแต่ละ agent — ClaudeTeamAgent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/anthropic.css">
+<style>
+  /* skill chips specific to this page */
+  .skl{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .skl .s{font-family:var(--body);font-size:.72rem;padding:5px 11px;border-radius:8px;border:1px solid;display:inline-flex;align-items:center;gap:7px;line-height:1.3}
+  .skl .s .ic{font-size:.78rem}
+  .s.bundled{color:#4f5d3a;border-color:#cdd6bc;background:var(--sage-tint)}
+  .s.external{color:#a8462a;border-color:var(--clay-soft);background:var(--clay-tint)}
+  .s.community{color:#3f5a7a;border-color:#b9c8dd;background:#e9eff6}
+  .s .src{opacity:.72;font-size:.66rem}
+  .keybar{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;padding:15px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .keybar .ki{display:flex;align-items:center;gap:9px;font-size:.86rem;color:var(--ink-soft)}
+  .keybar .tag{font-family:var(--body);font-size:.68rem;padding:4px 10px;border-radius:7px;border:1px solid}
+  .tag.bundled{color:#4f5d3a;border-color:#cdd6bc;background:var(--sage-tint)}
+  .tag.external{color:#a8462a;border-color:var(--clay-soft);background:var(--clay-tint)}
+  .tag.community{color:#3f5a7a;border-color:#b9c8dd;background:#e9eff6}
+  .tbl td .who{font-family:var(--body);font-size:.78rem;color:var(--clay-deep)}
+  .tbl td .sklist{font-family:var(--body);font-size:.8rem;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">C</span>ClaudeTeamAgent</a>
+  <div class="nlinks">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="roster.html">ทีม 11 คน</a>
+    <a href="skills.html" class="active">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">05 · Skills</span>
+    <h1>agent ไหน มี skill อะไร</h1>
+    <p class="lead">แต่ละ agent ผูกกับ skill เฉพาะทาง — ตัวแรก<b class="clay">ติดมากับ plugin นี้</b> (ใช้ได้ทันที), ตัวที่สองเป็น <b>skill official</b> ที่<b class="clay">ต้องติดตั้งเพิ่ม</b>, และบางตัวมี <b>skill ที่ 3 จาก skills.sh</b> (community) เสริมเข้าไป ถ้า skill ที่ต้องลงเพิ่มยังไม่ได้ลง agent ก็ยังทำงานได้ด้วย skill หลักของมัน</p>
+    <div class="keybar">
+      <div class="ki"><span class="tag bundled">✓ ติดมาแล้ว</span> มากับ plugin นี้ — ไม่ต้องลงอะไรเพิ่ม</div>
+      <div class="ki"><span class="tag external">⤓ ต้องลงเพิ่ม</span> skill official — ต้องติดตั้ง plugin ต้นทางก่อน</div>
+      <div class="ki"><span class="tag community">★ skills.sh</span> skill community — ลงผ่าน <code>npx skills add</code></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <div class="group-head"><span class="gn">G1</span><h3>วางแผน &amp; ประสานงาน</h3><span class="gl"></span><span class="gc">2 roles</span></div>
+    <div class="cards">
+      <div class="card" style="--accent:#c6613f">
+        <div class="top"><span class="pos">นรสิงห์</span><span class="badge b-opus">pm</span></div>
+        <div class="role">Project Manager</div>
+        <div class="handle">@…:pm</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>task-planning</span>
+          <span class="s external"><span class="ic">⤓</span>session-report <span class="src">· session-report</span></span>
+          <span class="s community"><span class="ic">★</span>writing-plans <span class="src">· obra/superpowers</span></span>
+        </div>
+      </div>
+      <div class="card" style="--accent:#6a9bcc">
+        <div class="top"><span class="pos">จอนห์สัน</span><span class="badge b-opus">architect</span></div>
+        <div class="role">Architect</div>
+        <div class="handle">@…:architect</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>system-design</span>
+          <span class="s external"><span class="ic">⤓</span>plugin-structure <span class="src">· plugin-dev</span></span>
+          <span class="s community"><span class="ic">★</span>brainstorming <span class="src">· obra/superpowers</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="group-head"><span class="gn">G2</span><h3>หาข้อมูล</h3><span class="gl"></span><span class="gc">2 roles</span></div>
+    <div class="cards">
+      <div class="card" style="--accent:#788c5d">
+        <div class="top"><span class="pos">โจ๊ก</span><span class="badge b-haiku">codebase-researcher</span></div>
+        <div class="role">Codebase Researcher</div>
+        <div class="handle">@…:codebase-researcher</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>codebase-recon</span>
+          <span class="s external"><span class="ic">⤓</span>claude-automation-recommender <span class="src">· claude-code-setup</span></span>
+        </div>
+      </div>
+      <div class="card" style="--accent:#788c5d">
+        <div class="top"><span class="pos">โรบิ้น</span><span class="badge b-sonnet">web-researcher</span></div>
+        <div class="role">Web / Docs Researcher</div>
+        <div class="handle">@…:web-researcher</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>docs-research</span>
+          <span class="s external"><span class="ic">⤓</span>mcp-integration <span class="src">· plugin-dev</span></span>
+          <span class="s community"><span class="ic">★</span>source-driven-development <span class="src">· addyosmani</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="group-head"><span class="gn">G3</span><h3>เขียนโค้ด</h3><span class="gl"></span><span class="gc">4 roles</span></div>
+    <div class="cards">
+      <div class="card" style="--accent:#d97757">
+        <div class="top"><span class="pos">ดอน</span><span class="badge b-sonnet">backend</span></div>
+        <div class="role">Backend Engineer</div>
+        <div class="handle">@…:backend</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>api-design</span>
+          <span class="s external"><span class="ic">⤓</span>build-mcp-server <span class="src">· mcp-server-dev</span></span>
+          <span class="s community"><span class="ic">★</span>security-and-hardening <span class="src">· addyosmani</span></span>
+        </div>
+      </div>
+      <div class="card" style="--accent:#d97757">
+        <div class="top"><span class="pos">จูดี้</span><span class="badge b-sonnet">frontend</span></div>
+        <div class="role">Frontend Engineer</div>
+        <div class="handle">@…:frontend</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>ui-implementation</span>
+          <span class="s external"><span class="ic">⤓</span>frontend-design <span class="src">· user-level skill</span></span>
+          <span class="s community"><span class="ic">★</span>frontend-ui-engineering <span class="src">· addyosmani</span></span>
+        </div>
+      </div>
+      <div class="card" style="--accent:#c46686">
+        <div class="top"><span class="pos">อครเดช</span><span class="badge b-sonnet">implementer</span></div>
+        <div class="role">Implementer</div>
+        <div class="handle">@…:implementer</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>integration-glue</span>
+          <span class="s external"><span class="ic">⤓</span>command-development <span class="src">· plugin-dev</span></span>
+          <span class="s community"><span class="ic">★</span>executing-plans <span class="src">· obra/superpowers</span></span>
+        </div>
+      </div>
+      <div class="card" style="--accent:#788c5d">
+        <div class="top"><span class="pos">ธีรเทพ</span><span class="badge b-haiku">refactorer</span></div>
+        <div class="role">Refactorer</div>
+        <div class="handle">@…:refactorer</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>safe-refactor</span>
+          <span class="s external"><span class="ic">⤓</span>claude-md-improver <span class="src">· claude-md-management</span></span>
+          <span class="s community"><span class="ic">★</span>code-simplification <span class="src">· addyosmani</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="group-head"><span class="gn">G4</span><h3>ตรวจคุณภาพ</h3><span class="gl"></span><span class="gc">3 roles</span></div>
+    <div class="cards">
+      <div class="card" style="--accent:#c6613f">
+        <div class="top"><span class="pos">ลุงชัย</span><span class="badge b-opus">code-reviewer</span></div>
+        <div class="role">Code Reviewer</div>
+        <div class="handle">@…:code-reviewer</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>review-checklist</span>
+          <span class="s external"><span class="ic">⤓</span>writing-rules <span class="src">· hookify</span></span>
+          <span class="s community"><span class="ic">★</span>code-review-and-quality <span class="src">· addyosmani</span></span>
+        </div>
+      </div>
+      <div class="card" style="--accent:#788c5d">
+        <div class="top"><span class="pos">ลอร่า</span><span class="badge b-sonnet">tester</span></div>
+        <div class="role">Tester / QA</div>
+        <div class="handle">@…:tester</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>test-design</span>
+          <span class="s external"><span class="ic">⤓</span>hook-development <span class="src">· plugin-dev</span></span>
+          <span class="s community"><span class="ic">★</span>test-driven-development <span class="src">· obra/superpowers</span></span>
+        </div>
+      </div>
+      <div class="card" style="--accent:#c6613f">
+        <div class="top"><span class="pos">ลุงสมาน</span><span class="badge b-opus">debugger</span></div>
+        <div class="role">Debugger</div>
+        <div class="handle">@…:debugger</div>
+        <div class="skl">
+          <span class="s bundled"><span class="ic">✓</span>root-cause-analysis</span>
+          <span class="s external"><span class="ic">⤓</span>skill-development <span class="src">· plugin-dev</span></span>
+          <span class="s community"><span class="ic">★</span>systematic-debugging <span class="src">· obra/superpowers</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>skill ที่ติดมากับ plugin นี้แล้ว</h2>
+    <p class="sub">11 ตัวนี้ bundle อยู่ใน <code>skills/</code> ของ plugin — ติดตั้ง <code>claude-team-agent</code> แล้วได้มาเลย <b>ไม่ต้องลงอะไรเพิ่ม</b> (ในหน้า Skills ของ Claude Code จะขึ้นเป็น <code>claude-team-agent:&lt;ชื่อ&gt;</code> พร้อมรูปกุญแจ = ถูกจัดการโดย plugin)</p>
+    <div class="skl" style="margin-top:16px">
+      <span class="s bundled">✓ task-planning</span>
+      <span class="s bundled">✓ system-design</span>
+      <span class="s bundled">✓ codebase-recon</span>
+      <span class="s bundled">✓ docs-research</span>
+      <span class="s bundled">✓ api-design</span>
+      <span class="s bundled">✓ ui-implementation</span>
+      <span class="s bundled">✓ integration-glue</span>
+      <span class="s bundled">✓ safe-refactor</span>
+      <span class="s bundled">✓ review-checklist</span>
+      <span class="s bundled">✓ test-design</span>
+      <span class="s bundled">✓ root-cause-analysis</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>skill official ที่ต้องติดตั้งเพิ่ม</h2>
+    <p class="sub">skill ตัวที่สองของแต่ละ agent มาจาก plugin ทางการของ Anthropic — ต้องติดตั้ง plugin ต้นทางก่อน agent ถึงจะเรียก skill นั้นได้ ถ้าไม่ลง agent ยังทำงานได้ด้วย skill หลัก (ตัว bundled) เพียงแต่ขาดความสามารถเสริมไป</p>
+    <table class="tbl">
+      <thead><tr><th>ต้องติดตั้ง</th><th>ให้ skill</th><th>แก่ agent</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cmd">plugin-dev</td>
+          <td class="sklist">plugin-structure<br>mcp-integration<br>command-development<br>hook-development<br>skill-development</td>
+          <td class="who">จอนห์สัน<br>โรบิ้น<br>อครเดช<br>ลอร่า<br>ลุงสมาน</td>
+        </tr>
+        <tr>
+          <td class="cmd">mcp-server-dev</td>
+          <td class="sklist">build-mcp-server</td>
+          <td class="who">ดอน</td>
+        </tr>
+        <tr>
+          <td class="cmd">hookify</td>
+          <td class="sklist">writing-rules</td>
+          <td class="who">ลุงชัย</td>
+        </tr>
+        <tr>
+          <td class="cmd">claude-md-management</td>
+          <td class="sklist">claude-md-improver</td>
+          <td class="who">ธีรเทพ</td>
+        </tr>
+        <tr>
+          <td class="cmd">claude-code-setup</td>
+          <td class="sklist">claude-automation-recommender</td>
+          <td class="who">โจ๊ก</td>
+        </tr>
+        <tr>
+          <td class="cmd">session-report</td>
+          <td class="sklist">session-report</td>
+          <td class="who">นรสิงห์</td>
+        </tr>
+        <tr>
+          <td class="cmd">frontend-design <span class="pill">user skill</span></td>
+          <td class="sklist">frontend-design</td>
+          <td class="who">จูดี้</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>ติดตั้ง skill official เพิ่ม</h2>
+    <p class="sub">plugin เหล่านี้อยู่ใน marketplace ทางการของ Anthropic ชื่อ <code>claude-plugins-official</code> — ติดตั้งทีละตัว (รันใน terminal)</p>
+    <div class="code">
+      <div class="bar"><span class="name">terminal</span><button class="copybtn">copy</button></div>
+<pre><span class="c"># ติดตั้ง plugin official ทั้งหมด — marketplace ชื่อ claude-plugins-official</span>
+claude plugin install <span class="k">plugin-dev</span>@claude-plugins-official            <span class="c"># จอนห์สัน โรบิ้น อครเดช ลอร่า ลุงสมาน</span>
+claude plugin install <span class="k">mcp-server-dev</span>@claude-plugins-official        <span class="c"># ดอน</span>
+claude plugin install <span class="k">hookify</span>@claude-plugins-official               <span class="c"># ลุงชัย</span>
+claude plugin install <span class="k">claude-md-management</span>@claude-plugins-official  <span class="c"># ธีรเทพ</span>
+claude plugin install <span class="k">claude-code-setup</span>@claude-plugins-official     <span class="c"># โจ๊ก</span>
+claude plugin install <span class="k">session-report</span>@claude-plugins-official        <span class="c"># นรสิงห์</span>
+claude plugin install <span class="k">frontend-design</span>@claude-plugins-official       <span class="c"># จูดี้</span></pre>
+    </div>
+
+    <div class="callout" style="margin-top:18px">
+      <p><b>วิธีที่ชัวร์ที่สุด:</b> พิมพ์ <code>/plugin</code> ใน Claude Code เพื่อเปิดเมนูเลือก marketplace/plugin แบบ interactive แล้วค้นชื่อ plugin ในตารางด้านบนติดตั้งทีละตัว — ไม่ต้องจำชื่อให้ผิด</p>
+    </div>
+
+    <p class="sub" style="margin-top:22px"><b>หมายเหตุ <code>frontend-design</code>:</b> ติดตั้งจาก marketplace เดียวกัน (คำสั่งบรรทัดสุดท้ายด้านบน) แต่มันจะปรากฏเป็น <b class="clay">user-level skill</b> ในหน้า Skills — เปิด/ปิดเองได้ และ<b>ไม่มีรูปกุญแจ</b>เหมือนตัวอื่น (ต่างจาก skill ที่ถูก plugin ล็อกไว้)</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>skill เสริมจาก skills.sh <span class="pill community" style="border-color:#b9c8dd;color:#3f5a7a;background:#e9eff6">community</span></h2>
+    <p class="sub">skill ที่ 3 คัดมาจาก <a class="clay" href="https://www.skills.sh/">skills.sh</a> (แหล่งเดียวกับ <code>frontend-design</code>) — จาก 2 ชุดคือ <code>obra/superpowers</code> และ <code>addyosmani/agent-skills</code> ที่ตรงกับงานของแต่ละคน ติดตั้งเป็น user-level skill (ใช้ได้ทุกโปรเจกต์ ไม่มีรูปกุญแจ) <b>10 จาก 11 role มี skill ที่ 3</b> — เหลือเพียง โจ๊ก (codebase-researcher) ที่ไม่จับคู่ เพราะงานมันคือ grep/glob หาตำแหน่งโค้ด ซึ่งไม่มี playbook ตัวไหน match ชัดและ skill หลัก <code>codebase-recon</code> ครอบคลุมพอแล้ว</p>
+    <table class="tbl">
+      <thead><tr><th>agent</th><th>skill ที่ 3</th><th>แหล่ง</th><th>ช่วยเรื่อง</th></tr></thead>
+      <tbody>
+        <tr><td class="who">นรสิงห์ · pm</td><td class="sklist">writing-plans</td><td class="cmd">obra/superpowers</td><td class="desc">เขียนแผน implementation แบบเป็นขั้นย่อยก่อนลงมือ</td></tr>
+        <tr><td class="who">จอนห์สัน · architect</td><td class="sklist">brainstorming</td><td class="cmd">obra/superpowers</td><td class="desc">สำรวจ requirement/ดีไซน์ด้วยคำถามแบบ Socratic</td></tr>
+        <tr><td class="who">โจ๊ก · codebase-researcher</td><td class="sklist">—</td><td class="cmd">—</td><td class="desc">ไม่มีตัว match ชัด · ใช้ codebase-recon พอแล้ว</td></tr>
+        <tr><td class="who">โรบิ้น · web-researcher</td><td class="sklist">source-driven-development</td><td class="cmd">addyosmani</td><td class="desc">อิงโค้ด/คำตอบกับ official docs แบบ source-cited</td></tr>
+        <tr><td class="who">ดอน · backend</td><td class="sklist">security-and-hardening</td><td class="cmd">addyosmani</td><td class="desc">กันช่องโหว่: auth, untrusted input, injection</td></tr>
+        <tr><td class="who">จูดี้ · frontend</td><td class="sklist">frontend-ui-engineering</td><td class="cmd">addyosmani</td><td class="desc">สร้าง UI คุณภาพ production (เสริมจาก frontend-design)</td></tr>
+        <tr><td class="who">อครเดช · implementer</td><td class="sklist">executing-plans</td><td class="cmd">obra/superpowers</td><td class="desc">รันแผนทีละสเต็ปพร้อม checkpoint ตรวจระหว่างทาง</td></tr>
+        <tr><td class="who">ธีรเทพ · refactorer</td><td class="sklist">code-simplification</td><td class="cmd">addyosmani</td><td class="desc">ลดความซับซ้อนให้อ่านง่ายโดยไม่เปลี่ยนพฤติกรรม</td></tr>
+        <tr><td class="who">ลุงชัย · code-reviewer</td><td class="sklist">code-review-and-quality</td><td class="cmd">addyosmani</td><td class="desc">รีวิวหลายมิติก่อน merge</td></tr>
+        <tr><td class="who">ลอร่า · tester</td><td class="sklist">test-driven-development</td><td class="cmd">obra/superpowers</td><td class="desc">วน RED→GREEN→REFACTOR เขียนเทสต์ก่อนโค้ด</td></tr>
+        <tr><td class="who">ลุงสมาน · debugger</td><td class="sklist">systematic-debugging</td><td class="cmd">obra/superpowers</td><td class="desc">ไล่หา root cause 4 เฟสก่อนเสนอวิธีแก้</td></tr>
+      </tbody>
+    </table>
+    <div class="code">
+      <div class="bar"><span class="name">terminal</span><button class="copybtn">copy</button></div>
+<pre><span class="c"># ชุดที่ 1 — obra/superpowers (pm, architect, implementer, tester, debugger)</span>
+npx skills add <span class="k">obra/superpowers</span> \
+  --skill <span class="a">writing-plans</span> --skill <span class="a">brainstorming</span> --skill <span class="a">executing-plans</span> \
+  --skill <span class="a">test-driven-development</span> --skill <span class="a">systematic-debugging</span> \
+  -g -a claude-code -y
+
+<span class="c"># ชุดที่ 2 — addyosmani/agent-skills (web-researcher, backend, frontend, refactorer, code-reviewer)</span>
+npx skills add <span class="k">addyosmani/agent-skills</span> \
+  --skill <span class="a">source-driven-development</span> --skill <span class="a">security-and-hardening</span> \
+  --skill <span class="a">frontend-ui-engineering</span> --skill <span class="a">code-simplification</span> \
+  --skill <span class="a">code-review-and-quality</span> \
+  -g -a claude-code -y</pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>ตรวจว่าติดครบหรือยัง</h2>
+    <p class="sub">เปิดเมนู Skills แล้วดูว่า skill ทั้ง 28 ตัว (11 bundled + 7 official + 10 community) ขึ้น <code>on</code> ครบ — ตัวที่มากับ plugin จะมีรูปกุญแจ (locked by plugin) ส่วน official และ community ที่ลงแล้วจะปรากฏเป็น user-level (ไม่มีกุญแจ) ถ้าตัวไหน<b>ไม่โผล่</b> = ยังไม่ได้ติดตั้งต้นทาง</p>
+    <div class="code">
+      <div class="bar"><span class="name">claude code</span><button class="copybtn">copy</button></div>
+<pre>/plugin    <span class="c"># ดูว่า plugin official ที่ลงไว้ enabled ครบ</span>
+/agents    <span class="c"># ดู agent ทั้ง 11 และ skill ที่ผูกอยู่</span></pre>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span class="muted">ClaudeTeamAgent · 11 roles · 11 bundled + 7 official + 10 community skills</span>
+  <div class="footnav">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="roster.html">ทีม</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

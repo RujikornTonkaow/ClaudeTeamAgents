@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทีม 11 คน — ClaudeTeamAgent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/anthropic.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">C</span>ClaudeTeamAgent</a>
+  <div class="nlinks">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="roster.html" class="active">ทีม 11 คน</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">04 · Roster</span>
+    <h1>ทีม 11 คน</h1>
+    <p class="lead">แต่ละคนมี<b class="clay">ชื่อ</b>ไว้เรียกตรงๆ ได้ (เช่น <span class="">"นรสิงห์ ช่วย…"</span>) และใช้โมเดลต่างกันตามงาน — <b class="clay">Opus</b> สำหรับงานคิดหนัก, <b>Sonnet</b> สำหรับงานเขียน, <b style="color:var(--sage)">Haiku</b> สำหรับงานเร็ว/ค้นหา</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+
+    <!-- G1 วางแผน & ประสานงาน -->
+    <div class="group-head"><span class="gn">G1</span><h3>วางแผน &amp; ประสานงาน</h3><span class="gl"></span><span class="gc">2 roles</span></div>
+    <div class="cards">
+
+      <div class="flip-card" style="--accent:#c6613f" role="button" tabindex="0"
+           aria-label="นรสิงห์ Project Manager — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/นรสิงห์.png" alt="นรสิงห์" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">นรสิงห์</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">01</span><span class="badge b-opus">opus</span></div>
+              <div class="role">นรสิงห์</div>
+              <div class="handle">Project Manager · เรียก "นรสิงห์" หรือ @…:pm</div>
+              <p class="job">แตกงานเป็น task ย่อย จัดลำดับ เขียน acceptance criteria กระจายงานให้ทีม และรวบรวมผล เป็นหัวหน้าที่คุมภาพรวม (ไม่เขียนโค้ดเอง)</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" style="--accent:#6a9bcc" role="button" tabindex="0"
+           aria-label="จอนห์สัน Architect — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/จอนห์สัน.png" alt="จอนห์สัน" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">จอนห์สัน</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">02</span><span class="badge b-opus">opus</span></div>
+              <div class="role">จอนห์สัน</div>
+              <div class="handle">Architect · เรียก "จอนห์สัน" หรือ @…:architect</div>
+              <p class="job">ออกแบบสถาปัตยกรรม เลือก tech/library วาง data model และ API contract ชั่งน้ำหนัก trade-off เชิงเทคนิคก่อนลงมือ</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- G2 หาข้อมูล -->
+    <div class="group-head"><span class="gn">G2</span><h3>หาข้อมูล</h3><span class="gl"></span><span class="gc">2 roles</span></div>
+    <div class="cards">
+
+      <div class="flip-card" style="--accent:#788c5d" role="button" tabindex="0"
+           aria-label="โจ๊ก Codebase Researcher — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/โจ๊ก.png" alt="โจ๊ก" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">โจ๊ก</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">03</span><span class="badge b-haiku">haiku</span></div>
+              <div class="role">โจ๊ก</div>
+              <div class="handle">Codebase Researcher · เรียก "โจ๊ก" หรือ @…:codebase-researcher</div>
+              <p class="job">สำรวจโค้ดเบสเร็วๆ หาว่าฟังก์ชัน/ไฟล์อยู่ไหน map โครงสร้างโปรเจกต์ ตอบ "X อยู่ไหน / อะไรเรียกใช้ Y" (อ่านอย่างเดียว)</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" style="--accent:#788c5d" role="button" tabindex="0"
+           aria-label="โรบิ้น Web Docs Researcher — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/โรบิ้น.png" alt="โรบิ้น" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">โรบิ้น</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">04</span><span class="badge b-sonnet">sonnet</span></div>
+              <div class="role">โรบิ้น</div>
+              <div class="handle">Web / Docs Researcher · เรียก "โรบิ้น" หรือ @…:web-researcher</div>
+              <p class="job">ค้นเอกสาร library ที่เป็นปัจจุบัน (Context7) เทียบตัวเลือก หา best practice และตัวอย่างการใช้งานที่ถูกต้อง พร้อมอ้างอิงแหล่งที่มา</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- G3 เขียนโค้ด -->
+    <div class="group-head"><span class="gn">G3</span><h3>เขียนโค้ด</h3><span class="gl"></span><span class="gc">4 roles</span></div>
+    <div class="cards">
+
+      <div class="flip-card" style="--accent:#d97757" role="button" tabindex="0"
+           aria-label="ดอน Backend Engineer — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/ดอน.png" alt="ดอน" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">ดอน</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">05</span><span class="badge b-sonnet">sonnet</span></div>
+              <div class="role">ดอน</div>
+              <div class="handle">Backend Engineer · เรียก "ดอน" หรือ @…:backend</div>
+              <p class="job">เขียน API, business logic, ฐานข้อมูล/migration, auth, background job และการเชื่อมต่อ third-party ฝั่ง server</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" style="--accent:#d97757" role="button" tabindex="0"
+           aria-label="จูดี้ Frontend Engineer — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/จูดี้.png" alt="จูดี้" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">จูดี้</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">06</span><span class="badge b-sonnet">sonnet</span></div>
+              <div class="role">จูดี้</div>
+              <div class="handle">Frontend Engineer · เรียก "จูดี้" หรือ @…:frontend</div>
+              <p class="job">สร้าง UI component, หน้า, styling, state management และเชื่อมต่อ API ฝั่ง client (ทำงานคู่ frontend-design ให้ดีไซน์สวย)</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" style="--accent:#c46686" role="button" tabindex="0"
+           aria-label="อครเดช Implementer — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/อัครเดช.png" alt="อครเดช" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">อครเดช</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">07</span><span class="badge b-sonnet">sonnet</span></div>
+              <div class="role">อครเดช</div>
+              <div class="handle">Implementer · เรียก "อครเดช" หรือ @…:implementer</div>
+              <p class="job">งานเขียนโค้ดทั่วไปที่ไม่เจาะจง FE/BE — glue code, script, CLI, utility, config และการแก้ที่กระจายหลายไฟล์</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" style="--accent:#788c5d" role="button" tabindex="0"
+           aria-label="ธีรเทพ Refactorer — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/ธีรเทพ.png" alt="ธีรเทพ" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">ธีรเทพ</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">08</span><span class="badge b-haiku">haiku</span></div>
+              <div class="role">ธีรเทพ</div>
+              <div class="handle">Refactorer · เรียก "ธีรเทพ" หรือ @…:refactorer</div>
+              <p class="job">จัดระเบียบโค้ด ลดความซับซ้อน ลบของซ้ำ ตั้งชื่อให้ดีขึ้น โดย<b>ไม่เปลี่ยนพฤติกรรม</b>ของโปรแกรม</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- G4 ตรวจคุณภาพ -->
+    <div class="group-head"><span class="gn">G4</span><h3>ตรวจคุณภาพ</h3><span class="gl"></span><span class="gc">3 roles</span></div>
+    <div class="cards">
+
+      <div class="flip-card" style="--accent:#c6613f" role="button" tabindex="0"
+           aria-label="ลุงชัย Code Reviewer — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/ลุงชัย.png" alt="ลุงชัย" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">ลุงชัย</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">09</span><span class="badge b-opus">opus</span></div>
+              <div class="role">ลุงชัย</div>
+              <div class="handle">Code Reviewer · เรียก "ลุงชัย" หรือ @…:code-reviewer</div>
+              <p class="job">รีวิว diff แบบ adversarial หาบั๊ก logic error ช่องโหว่ security และ edge case ที่หลุด — รายงาน finding (ไม่แก้โค้ดเอง)</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" style="--accent:#788c5d" role="button" tabindex="0"
+           aria-label="ลอร่า Tester QA — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/ลอร่า.png" alt="ลอร่า" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">ลอร่า</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">10</span><span class="badge b-sonnet">sonnet</span></div>
+              <div class="role">ลอร่า</div>
+              <div class="handle">Tester / QA · เรียก "ลอร่า" หรือ @…:tester</div>
+              <p class="job">เขียนและรันเทสต์ (unit/integration/e2e) หา edge case และยืนยันว่าโค้ดทำตาม acceptance criteria จริง</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" style="--accent:#c6613f" role="button" tabindex="0"
+           aria-label="ลุงสมาน Debugger — กดเพื่อดูรายละเอียด" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="assets/profile/ลุงสมาน.png" alt="ลุงสมาน" loading="lazy">
+            <div class="flip-front-overlay">
+              <div class="flip-front-name">ลุงสมาน</div>
+              <div class="flip-front-hint">กดดูรายละเอียด</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-inner">
+              <div class="top"><span class="pos">11</span><span class="badge b-opus">opus</span></div>
+              <div class="role">ลุงสมาน</div>
+              <div class="handle">Debugger · เรียก "ลุงสมาน" หรือ @…:debugger</div>
+              <p class="job">หา root cause ของ error/crash/เทสต์ที่ fail อย่างเป็นระบบ แล้วแก้ตรงจุดที่ต้นเหตุ พร้อมยืนยันว่าหายจริง</p>
+            </div>
+            <div class="flip-back-foot"><span class="flip-back-return">พลิกกลับ</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span class="muted">ClaudeTeamAgent · 11 roles · PM-led · human-approved</span>
+  <div class="footnav">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html">เรียกเดี่ยว</a>
+  </div>
+</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

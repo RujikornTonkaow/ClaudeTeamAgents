@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เรียก agent รายตัว — ClaudeTeamAgent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/anthropic.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">C</span>ClaudeTeamAgent</a>
+  <div class="nlinks">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="roster.html">ทีม 11 คน</a>
+    <a href="skills.html">Skills</a>
+    <a href="solo.html" class="active">เรียกเดี่ยว</a>
+  </div>
+</div></nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">06 · Solo</span>
+    <h1>เรียก agent รายตัว</h1>
+    <p class="lead">ไม่อยากใช้ทั้งทีมก็ได้ — เรียก specialist ที่ต้องการมาทำงานเฉพาะจุด วิธีที่ง่ายที่สุดคือ<b class="clay">เรียกชื่อ</b>เขาตรงๆ</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <div class="callout">
+      <p><b>วิธีหลัก — เรียกด้วยชื่อ:</b> พิมพ์ชื่อ agent นำหน้าประโยคได้เลย Claude จะ delegate ให้ตัวที่ใช่เอง (แต่ละชื่อผูกกับ role ผ่าน <span class="clay">description</span> ของ agent):</p>
+      <div class="code">
+        <div class="bar"><span class="name">claude code prompt</span><button class="copybtn">copy</button></div>
+<pre><span class="c"># เรียก PM (นรสิงห์) วางแผนงาน</span>
+นรสิงห์ <span class="a">ช่วยวางแผนทำระบบ login ให้หน่อย</span>
+
+<span class="c"># เรียก ลุงชัย (code reviewer) ตรวจโค้ด</span>
+ลุงชัย <span class="a">ช่วยรีวิว diff ปัจจุบันให้หน่อย</span>
+
+<span class="c"># เรียก ดอน (backend) เขียน endpoint</span>
+ดอน <span class="a">เพิ่ม POST /users พร้อม validation</span></pre>
+      </div>
+      <p style="margin-top:16px"><b>วิธีสำรอง — ระบุ role ตรงๆ:</b> ถ้าอยากชี้ชัดเจน ใช้ <span class="mono">@</span> ตามด้วยชื่อ role เต็ม(มี namespace ของ plugin นำหน้า) ได้:</p>
+      <div class="code">
+        <div class="bar"><span class="name">claude code prompt</span><button class="copybtn">copy</button></div>
+<pre>@agent-claude-team-agent:code-reviewer <span class="a">ช่วยรีวิว diff ปัจจุบัน</span>
+@agent-claude-team-agent:web-researcher <span class="a">วิธีใช้ React Query v5 invalidate cache</span></pre>
+      </div>
+      <p style="margin-top:16px"><b>ส่งภาพประกอบให้ agent ดู:</b> agent ทุกตัวเปิด<b>ไฟล์ภาพ</b>ดูได้เอง (ผ่าน Read tool) — ให้อ้าง <b class="clay">path ของไฟล์ภาพ</b> ในประโยค แล้ว agent จะเปิดดูภาพจริงก่อนทำงาน เหมาะกับงานทำ UI ตาม mockup หรือส่ง screenshot error ให้ดีบั๊ก:</p>
+      <div class="code">
+        <div class="bar"><span class="name">claude code prompt</span><button class="copybtn">copy</button></div>
+<pre><span class="c"># ให้ จูดี้ (frontend) ทำ UI ตามภาพ mockup</span>
+จูดี้ <span class="a">ดูภาพ ./design/login.png แล้วทำหน้า login ให้เหมือนภาพนี้</span>
+
+<span class="c"># ให้ ลุงสมาน (debugger) ดู screenshot error</span>
+ลุงสมาน <span class="a">ดูภาพ ./bug/error.png นี่คือ error ที่เจอ ช่วยหาสาเหตุ</span></pre>
+      </div>
+      <p style="margin-top:14px;font-size:.92em;color:var(--ink-mut)">⚠️ ภาพที่ <b>paste/ลากเข้าแชตตรงๆ</b> จะส่งถึงเฉพาะตัวประสานงาน (main thread) ไม่ถึง agent ที่ถูกเรียกต่อ — ถ้าจะให้ specialist เห็นภาพชัวร์ ให้<b>เซฟเป็นไฟล์ในโปรเจกต์แล้วอ้าง path</b> อย่างตัวอย่างข้างบน</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>ชื่อทีมทั้งหมด</h2>
+    <p class="sub">เรียกด้วย<b>ชื่อ</b>ได้เลย หรือใช้ <span class="mono">role</span> ต่อท้าย <span class="mono">@agent-claude-team-agent:</span></p>
+    <table class="tbl">
+      <thead><tr><th>ชื่อ</th><th>role</th><th>เหมาะกับ</th></tr></thead>
+      <tbody>
+        <tr><td class="cmd">นรสิงห์</td><td class="role">pm</td><td class="desc">วางแผน แตกงาน จัดลำดับ</td></tr>
+        <tr><td class="cmd">จอนห์สัน</td><td class="role">architect</td><td class="desc">ออกแบบระบบ เลือก tech</td></tr>
+        <tr><td class="cmd">โจ๊ก</td><td class="role">codebase-researcher</td><td class="desc">หาว่าอะไรอยู่ไหนในโค้ด</td></tr>
+        <tr><td class="cmd">โรบิ้น</td><td class="role">web-researcher</td><td class="desc">ค้น docs / best practice ภายนอก</td></tr>
+        <tr><td class="cmd">ดอน</td><td class="role">backend</td><td class="desc">API, business logic, ฐานข้อมูล</td></tr>
+        <tr><td class="cmd">จูดี้</td><td class="role">frontend</td><td class="desc">UI, component, styling</td></tr>
+        <tr><td class="cmd">อครเดช</td><td class="role">implementer</td><td class="desc">งานทั่วไป, glue, script</td></tr>
+        <tr><td class="cmd">ธีรเทพ</td><td class="role">refactorer</td><td class="desc">จัดระเบียบโค้ดโดยไม่เปลี่ยนพฤติกรรม</td></tr>
+        <tr><td class="cmd">ลุงชัย</td><td class="role">code-reviewer</td><td class="desc">รีวิวหาบั๊ก/ช่องโหว่</td></tr>
+        <tr><td class="cmd">ลอร่า</td><td class="role">tester</td><td class="desc">เขียน+รันเทสต์</td></tr>
+        <tr><td class="cmd">ลุงสมาน</td><td class="role">debugger</td><td class="desc">หา root cause และแก้บั๊ก</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span class="muted">ClaudeTeamAgent · 11 roles · PM-led · human-approved</span>
+  <div class="footnav">
+    <a href="index.html">หน้าแรก</a>
+    <a href="install.html">ติดตั้ง</a>
+    <a href="commands.html">คำสั่ง</a>
+    <a href="workflow.html">การทำงาน</a>
+    <a href="roster.html">ทีม</a>
+    <a href="skills.html">Skills</a>
+  </div>
+</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
